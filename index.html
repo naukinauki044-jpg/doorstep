@@ -247,7 +247,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
 <div><h4>Холбоо барих</h4>Утас: 9955-3560, 8686-2051<br>Facebook: Doorstep store — Messenger-ээр бичнэ үү.</div>
 </div></footer>
 
-<a class="msgr" id="msgr" href="https://m.me/108450848042799" target="_blank" rel="noopener" aria-label="Messenger-ээр бичих"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.4 3 15.1c0 3.8 1.9 7.2 4.9 9.4V29l4.4-2.4c1.2.3 2.4.5 3.7.5 7.2 0 13-5.4 13-12S23.2 3 16 3z"/><path fill="#7a3cff" d="M8.5 18.6l4.6-5 3 2.6 4.4-2.6-4.6 5-3-2.6z"/></svg><span>Messenger-ээр бичих</span></a>
+<a class="msgr" id="msgr" href="https://m.me/1392357480622652" target="_blank" rel="noopener" aria-label="Messenger-ээр бичих"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.4 3 15.1c0 3.8 1.9 7.2 4.9 9.4V29l4.4-2.4c1.2.3 2.4.5 3.7.5 7.2 0 13-5.4 13-12S23.2 3 16 3z"/><path fill="#7a3cff" d="M8.5 18.6l4.6-5 3 2.6 4.4-2.6-4.6 5-3-2.6z"/></svg><span>Messenger-ээр бичих</span></a>
 <dialog id="dlg"></dialog>
 <nav class="bnav" aria-label="Доод цэс"><button id="bn1"><span>⌂</span>Нүүр</button><button id="bn2"><span>🛍</span>Сагс <b id="cc2">0</b></button><button id="bn3"><span>📦</span>Захиалга</button></nav>
 
@@ -368,7 +368,7 @@ function draw(){
 
 // ТӨЛБӨРИЙН МЭДЭЭЛЭЛ — дансаа энд бичнэ
 const PAY={bank:'Хаан банк',acct:'5016531483',iban:'MN52 0005 0050 1653 1483',name:'Д. Номин',qr:''}; // qr: QPay QR зургийн линк
-const FB_PAGE='https://m.me/108450848042799';
+const FB_PAGE='https://m.me/1392357480622652';
 const SZ=p=>p.sz&&p.sz.length?p.sz:(p[2]==='Outlet гутал'||p[2]==='Гутал')?['220','225','230','235','240','245','250','255','260','265','270','275','280','285','290']:p[2]==='Хувцас'?['XS','S','M','L','XL','2XL','3XL']:[];
 const NEEDCL=p=>(p.cl&&p.cl.length)||['Outlet гутал','Гутал','Хувцас'].includes(p[2]);
 const GAL=p=>{const v=IMG[p[0]];const a=Array.isArray(v)?v:v?[v]:[];if(a.length<2)return pic(p);
@@ -440,7 +440,7 @@ window.PAYUI=(m,o)=>{const {oid,sum,ready,ph,items}=o,ref=`${oid} ${ph}`;
   m.querySelector('#pdone').onclick=()=>{const t=txt(),dlv=document.getElementById('odl')?.value||'Өөрөө ирж авах';
    const L=LS.get('ds_orders',[]);L.unshift({oid,ph,sum,items,dlv,d:new Date().toLocaleDateString('en-CA'),st:'Төлбөр шалгагдаж байна'});LS.set('ds_orders',L.slice(0,30));
    if(o.onPaid)o.onPaid();if(window.ORDER_HOOK){try{fetch(window.ORDER_HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:'doorstep-2026',oid,ph,ref,dlv,sum,items})}).catch(()=>{})}catch(_){}}
-   m.innerHTML=`<div class="pwait">${stp(0,1)}<div class="pic2">⏳</div><h4>Төлбөрийг шалгаж байна</h4><p>Захиалга №<b>${esc(oid)}</b> бүртгэгдлээ. Таны гүйлгээ дансанд орж ирснийг бид шалгаад баталгаажуулсан мессеж илгээнэ.</p><p class="sub">Шалгаж дуустал захиалга <b>баталгаажаагүй</b> төлөвтэй байна. Явцаа дээд талын <b>“Миний захиалга”</b>-аас харна уу.</p><pre class="otxt">${esc(t)}</pre><button class="btn b2" id="ocp">Захиалгын мэдээлэл хуулах</button><div class="sub">Асуух зүйл: 9955-3560, 8686-2051 · <a href="https://m.me/108450848042799" target="_blank" rel="noopener">Messenger: Doorstep store</a></div></div>`;
+   m.innerHTML=`<div class="pwait">${stp(0,1)}<div class="pic2">⏳</div><h4>Төлбөрийг шалгаж байна</h4><p>Захиалга №<b>${esc(oid)}</b> бүртгэгдлээ. Таны гүйлгээ дансанд орж ирснийг бид шалгаад баталгаажуулсан мессеж илгээнэ.</p><p class="sub">Шалгаж дуустал захиалга <b>баталгаажаагүй</b> төлөвтэй байна. Явцаа дээд талын <b>“Миний захиалга”</b>-аас харна уу.</p><pre class="otxt">${esc(t)}</pre><button class="btn b2" id="ocp">Захиалгын мэдээлэл хуулах</button><div class="sub">Асуух зүйл: 9955-3560, 8686-2051 · <a href="https://m.me/1392357480622652" target="_blank" rel="noopener">Messenger: Doorstep store</a></div></div>`;
    m.querySelector('#ocp').onclick=async e=>{try{await navigator.clipboard.writeText(t);e.target.textContent='Хуулагдлаа ✓'}catch(_){e.target.textContent='Дээрх бичгийг гараар хуулна уу'}}}};
 
 window.LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
