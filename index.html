@@ -477,20 +477,26 @@ setTab('kr');
 }}
 
 
-// Google Sheet → "Гараар нэмэх" табыг Publish to web → CSV болгож нийтлээд линкийг энд тавина
-const PRODUCTS_CSV='';
+// ХҮСНЭГТЭЭС БАРАА: "Coupang тренд бараа" хүснэгтийн "Сайт" табыг
+// File → Share → Publish to web → "Сайт" таб, CSV → Publish хийгээд гарсан линкийг энд тавина.
+// "Сайт" таб нь "Гараар нэмэх" болон "Pinduoduo захиалга"-аас зөвхөн нийтэд харагдах баганыг автоматаар цуглуулна.
+// Баганууд: A Код, B Нэр, C Ангилал, D Сайтын хэсэг, E Үнэ ₮, F Зургийн URL-ууд, G Тайлбар, H Онцлог (;), I Размер, J Өнгө, K Нийтлэх, L FB пост, M Огноо
+const PRODUCTS_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vRyzV79If8Tp8OlFL76G-A3HnbUgfAas3ZwhbKwH-_qqJEAP3vr_RfCgCW2XVp4Lf9l4v33Qt1-0AdQ/pub?gid=1296080526&single=true&output=csv';
 if(PRODUCTS_CSV){(async()=>{try{
  const t=await (await fetch(PRODUCTS_CSV+(PRODUCTS_CSV.includes('?')?'&':'?')+'t='+Date.now())).text();
  const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);R.push(row)}
  const O={'Машин тоноглол':'au','Солонгосоос захиалах':'kr','Пажу аутлет пүүз':'os','Хятадаас захиалах':'cn','Costco':'co','Бэлэн бараа':'ready'};
- const num=s=>Number(String(s||'').replace(/[^0-9.]/g,''))||0;
- R.slice(1).forEach(r=>{const code=(r[0]||'').trim(),name=(r[5]||'').trim(),o=O[(r[7]||'').trim()],pr=num(r[16]);
-  if(!code||!name||!o||!pr||String(r[19]).toUpperCase()!=='TRUE'||P.some(p=>p[0]===code))return;
-  const feat=(r[18]||'').split(';').map(x=>x.trim()).filter(Boolean).join('|')||name;
-  if(o==='cn'&&!/https?:\/\//.test(r[4]||''))return;
-  const p=[code,name,(r[6]||'Бусад').trim(),pr,1,pr,(r[17]||'').trim()||name,feat,'Брэнд: '+name.split(' ')[0]+(r[3]?'|Эх сурвалж: '+r[3].trim():'')];p.o=o;p.sz=(r[22]||'').split(',').map(x=>x.trim()).filter(Boolean);p.cl=(r[23]||'').split(',').map(x=>x.trim()).filter(Boolean);P.push(p);
-  {const us=(r[4]||'').split(/[\s,]+/).filter(x=>/^https?:\/\//.test(x));if(us.length)IMG[code]=us.length>1?us:us[0];}
-  if(!C[p[2]])C[p[2]]=['#8f7aa8','#c9b8e8'];});
+ const num=s=>Number(String(s||'').replace(/[^0-9.]/g,''))||0,lst=(s,re)=>String(s||'').split(re).map(x=>x.trim()).filter(Boolean);
+ const NEW=[];
+ R.slice(1).forEach(r=>{const code=(r[0]||'').trim(),name=(r[1]||'').trim(),o=O[(r[3]||'').trim()],pr=num(r[4]);
+  const us=lst(r[5],/[\s,]+/).filter(x=>/^https:\/\//.test(x)).slice(0,8);
+  if(!code||!name||!o||!pr||!us.length||String(r[10]).trim().toUpperCase()!=='TRUE'||P.some(p=>p[0]===code))return;
+  const feat=lst(r[7],/[;\n]/).join('|')||name;
+  const p=[code,name,(r[2]||'Бусад').trim(),pr,1,pr,(r[6]||'').trim()||name,feat,'Захиалгын код: '+code+(o==='cn'?'|Хятадаас захиалгаар':'')];
+  p.o=o;p.sc=code;p.d=(r[12]||'').trim();p.sz=lst(r[8],',');p.cl=lst(r[9],',');
+  IMG[code]=us.length>1?us:us[0];
+  if(!C[p[2]])C[p[2]]=['#8f7aa8','#c9b8e8'];NEW.push(p)});
+ NEW.reverse();P.unshift(...NEW);
  setTab(tab);}catch(_){}})()}
 }
 
