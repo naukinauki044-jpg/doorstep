@@ -490,7 +490,7 @@ if(PRODUCTS_CSV){(async()=>{try{
  const NEW=[];
  R.slice(1).forEach(r=>{const code=(r[0]||'').trim(),name=(r[1]||'').trim(),o=O[(r[3]||'').trim()],pr=num(r[4]);
   const us=lst(r[5],/[\s,]+/).filter(x=>/^https:\/\//.test(x)).slice(0,8);
-  if(!code||!name||!o||!pr||!us.length||String(r[10]).trim().toUpperCase()!=='TRUE'||P.some(p=>p[0]===code))return;
+  const ok=String(r[10]).trim().toUpperCase()==='TRUE',ex=P.find(p=>p[0]===code);if(ex){if(ok&&pr){ex[3]=pr;ex[5]=ex[4]>1?Math.round(pr/ex[4]/100)*100:pr}return}if(!code||!name||!o||!pr||!us.length||!ok)return;
   const feat=lst(r[7],/[;\n]/).join('|')||name;
   const p=[code,name,(r[2]||'Бусад').trim(),pr,1,pr,(r[6]||'').trim()||name,feat,'Захиалгын код: '+code+(o==='cn'?'|Хятадаас захиалгаар':'')];
   p.o=o;p.sc=code;p.d=(r[12]||'').trim();p.sz=lst(r[8],',');p.cl=lst(r[9],',');
